@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { SITE } from '@/lib/site';
 import { NOTARY_SERVICES, getService } from '@/lib/notaryServices';
+import Check from '@/components/Check';
 import CtaBand from '@/components/CtaBand';
 import JsonLd from '@/components/JsonLd';
 import { localBusinessSchema, breadcrumbSchema } from '@/lib/seo';
@@ -50,24 +51,55 @@ export default function ServiceDetailPage({ params }) {
       </section>
 
       <section className="sec sec-sand">
-        <div className="frame">
-          <div className="content" style={{ maxWidth: 760, margin: '0 auto' }}>
+        <div className="frame split">
+          <div className="content">
             <p>{svc.desc}</p>
             <p>
-              {SITE.name} is a mobile notary — we come to you anywhere in the{' '}
+              {SITE.name} is a fully mobile notary — we come to you anywhere in the{' '}
               {SITE.city} area, including {SITE.areas.slice(0, 5).join(', ')}, and
-              nearby. Evenings and weekends are available by appointment.
+              nearby. Evenings and weekends are available by appointment, and we
+              confirm any travel fee up front.
             </p>
-            <div className="disclaimer-note" style={{ marginTop: 6 }}>
-              Please bring the completed (but unsigned) document and a valid,
-              unexpired government-issued photo ID for each signer. A notary public
-              is not an attorney and cannot give legal advice.
+          </div>
+          <div className="content">
+            <div className="infocard">
+              <h3>What we help with</h3>
+              {svc.uses.length > 0 ? (
+                <ul className="tick-list">
+                  {svc.uses.map((u) => (
+                    <li key={u}><Check />{u}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p>
+                  From a single signature to a full document package — if
+                  you&rsquo;re not sure whether we can help, just ask.
+                </p>
+              )}
             </div>
           </div>
         </div>
       </section>
 
       <section className="sec sec-greige">
+        <div className="frame">
+          <div className="content" style={{ maxWidth: 760, margin: '0 auto' }}>
+            <h2>What to bring to your {SITE.city} appointment</h2>
+            <ul className="tick-list">
+              <li><Check />The completed document(s) — don&rsquo;t sign until we&rsquo;re together</li>
+              <li><Check />A valid, unexpired government-issued photo ID for each signer</li>
+              <li><Check />Any witnesses your document requires</li>
+            </ul>
+            <div className="disclaimer-note" style={{ marginTop: 16 }}>
+              A notary public is not an attorney and cannot give legal advice or
+              help you choose or prepare a document. We verify identity and witness
+              signatures.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec sec-sand">
         <div className="frame">
           <div className="content" style={{ maxWidth: 820, margin: '0 auto' }}>
             <h2>Other services</h2>
