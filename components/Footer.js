@@ -25,7 +25,7 @@ export default function Footer() {
             <h4>Services</h4>
             <ul>
               <li><Link href="/mobile-notary">Mobile Notary</Link></li>
-              <li><Link href="/apostille">Apostille</Link></li>
+              <li><Link href="/services">Services</Link></li>
               <li><Link href="/service-area">Service Areas</Link></li>
               <li><Link href="/book">Book a Notary</Link></li>
               <li><Link href="/about">About</Link></li>
@@ -46,9 +46,7 @@ export default function Footer() {
 
         <p className="disc">
           A notary public is not an attorney and cannot give legal advice or
-          accept fees for legal advice. Apostilles are issued by the Washington
-          Secretary of State; we notarize documents and help facilitate the
-          apostille process. © {SITE.name}. Final wording to be confirmed.
+          accept fees for legal advice. © {SITE.name}. Final wording to be confirmed.
         </p>
       </div>
     </footer>

@@ -4,7 +4,6 @@ import { useState } from 'react';
 
 const SERVICES = [
   'Mobile Notary',
-  'Apostille',
   'General Notarization',
   'Loan Signing',
   'Other',

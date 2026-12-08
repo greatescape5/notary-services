@@ -5,7 +5,7 @@ import Scheduler from '@/components/Scheduler';
 
 export const metadata = {
   title: `Book a Notary in ${SITE.city}`,
-  description: `Book a mobile notary in ${SITE.city}, ${SITE.state}. Request a time online or call — we come to you across the ${SITE.city} area. Apostille services too.`,
+  description: `Book a mobile notary in ${SITE.city}, ${SITE.state}. Request a time online or call — we come to you across the ${SITE.city} area.`,
   alternates: { canonical: '/book' },
 };
 

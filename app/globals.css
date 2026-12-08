@@ -347,7 +347,7 @@ img { max-width: 100%; display: block; }
 .book-callcard .areas a:hover { text-decoration: underline; }
 
 /* ===========================================================================
-   INTERIOR CONTENT PAGES (mobile-notary, apostille, about)
+   INTERIOR CONTENT PAGES (mobile-notary, services, about)
    =========================================================================== */
 .page-head .lead a { color: var(--gold-dk); font-weight: 700; text-decoration: none; }
 .page-head .head-cta { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }

@@ -1,6 +1,6 @@
 # ML Notary Services
 
-Lead-generation website for a mobile notary + apostille business in Spokane, WA.
+Lead-generation website for a mobile notary business in Spokane, WA.
 Built with Next.js 14 (App Router), Supabase, Resend, and an embedded Calendly scheduler.
 
 > **Next up:** see [NEXT-STEPS.md](NEXT-STEPS.md) — a "Service Areas" nav tab with

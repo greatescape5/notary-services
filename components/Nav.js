@@ -16,7 +16,7 @@ export default function Nav() {
         </Link>
         <nav className="navlinks">
           <Link href="/mobile-notary">Mobile Notary</Link>
-          <Link href="/apostille">Apostille</Link>
+          <Link href="/services">Services</Link>
           <Link href="/service-area">Service Areas</Link>
           <Link href="/about">About</Link>
           <Link href="/book">Book</Link>

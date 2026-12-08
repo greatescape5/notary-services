@@ -40,7 +40,7 @@ export default function OpengraphImage() {
           {SITE.name}
         </div>
         <div style={{ color: 'rgba(255,255,255,0.82)', fontSize: 34, marginTop: 20 }}>
-          We come to you — Apostille services too
+          We come to you — wherever you are
         </div>
       </div>
     ),

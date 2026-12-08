@@ -42,7 +42,6 @@ export default function HomePage() {
             <p className="sub">
               Friendly, professional notary service that travels to you — home,
               office, hospital, or care facility — across the {SITE.city} area.
-              Apostille services too.
             </p>
             <div className="cta">
               <Link className="btn btn-gold" href="/book">Book a Notary</Link>

@@ -26,14 +26,14 @@ export const metadata = {
     template: `%s | ${SITE.name}`,
   },
   description:
-    `Mobile & traveling notary serving ${SITE.city} and the surrounding area. We come to you — homes, hospitals, offices. Apostille services too. Book online or call.`,
+    `Mobile & traveling notary serving ${SITE.city} and the surrounding area. We come to you — homes, hospitals, offices. Book online or call.`,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     url: SITE.baseUrl,
     title: `Mobile Notary in ${SITE.city}, ${SITE.state} | ${SITE.name}`,
     description:
-      `Mobile & traveling notary serving ${SITE.city} and the surrounding area. Apostille services too.`,
+      `Mobile & traveling notary serving ${SITE.city} and the surrounding area. We come to you.`,
     siteName: SITE.name,
   },
   twitter: { card: 'summary_large_image' },
