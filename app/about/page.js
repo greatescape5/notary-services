@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { SITE } from '@/lib/site';
 import Check from '@/components/Check';
 import CtaBand from '@/components/CtaBand';
@@ -48,7 +49,15 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="content">
-            <div className="infocard">
+            <div className="about-photo">
+              <Image
+                src="/headshot.jpg"
+                alt={`${SITE.notaryName}, mobile notary in ${SITE.city}, ${SITE.state}`}
+                fill
+                sizes="(max-width: 780px) 100vw, 420px"
+              />
+            </div>
+            <div className="infocard" style={{ marginTop: 18 }}>
               <h3>Credentials &amp; trust</h3>
               <ul className="tick-list">
                 <li><Check />Commissioned notary public in Washington State</li>
