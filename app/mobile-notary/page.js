@@ -6,7 +6,7 @@ import Faq from '@/components/Faq';
 
 export const metadata = {
   title: `Mobile Notary in ${SITE.city} — We Come to You`,
-  description: `Mobile notary serving ${SITE.city}, ${SITE.state} and nearby towns. We travel to your home, office, hospital, or care facility. Evenings & weekends by appointment. Book online or call.`,
+  description: `Mobile notary serving ${SITE.city}, ${SITE.state} and nearby towns. We travel to your home, office, hospital, or care facility. Evenings & weekends by appointment. Book online.`,
   alternates: { canonical: '/mobile-notary' },
 };
 
@@ -31,7 +31,7 @@ const WHERE = [
 const FAQ = [
   {
     q: 'How fast can you get to me?',
-    a: "It depends on the day and your location, but same-day and after-hours appointments are often available. Call and we'll give you a realistic time.",
+    a: "It depends on the day and your location, but same-day and after-hours appointments are often available. Send us a request and we'll give you a realistic time.",
   },
   {
     q: 'What does a mobile notary cost?',
@@ -78,6 +78,9 @@ export default function MobileNotaryPage() {
                 <li key={item}><Check />{item}</li>
               ))}
             </ul>
+            <Link className="btn btn-dark" href="/services" style={{ marginTop: 18 }}>
+              See full list of services
+            </Link>
           </div>
           <div className="content">
             <h2>Where we meet you</h2>
@@ -106,7 +109,7 @@ export default function MobileNotaryPage() {
             <p className="eyebrow center" style={{ textAlign: 'center' }}>How it works</p>
             <h2 style={{ textAlign: 'center' }}>Three simple steps</h2>
             <div className="process" style={{ marginTop: 20 }}>
-              <div className="pstep"><div className="pnum">1</div><div><h3>Book or call</h3><p>Tell us what you need notarized, where, and when. Book online or call for same-day availability.</p></div></div>
+              <div className="pstep"><div className="pnum">1</div><div><h3>Book online</h3><p>Tell us what you need notarized, where, and when. Fill out the form for same-day availability.</p></div></div>
               <div className="pstep"><div className="pnum">2</div><div><h3>We travel to you</h3><p>We arrive at your chosen location on time with everything needed to complete the notarization.</p></div></div>
               <div className="pstep"><div className="pnum">3</div><div><h3>Verify, sign &amp; seal</h3><p>We confirm ID, witness the signing, apply the notarial seal, and you&rsquo;re done.</p></div></div>
             </div>
@@ -132,7 +135,7 @@ export default function MobileNotaryPage() {
 
       <CtaBand
         heading={`Need a mobile notary in ${SITE.city}?`}
-        text="Book online in under a minute, or call and we'll come to you — evenings and weekends included."
+        text="Fill out the form in under a minute and we'll come to you — evenings and weekends included."
       />
     </>
   );

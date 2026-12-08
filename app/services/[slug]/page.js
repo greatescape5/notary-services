@@ -1,0 +1,95 @@
+import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import { SITE } from '@/lib/site';
+import { NOTARY_SERVICES, getService } from '@/lib/notaryServices';
+import CtaBand from '@/components/CtaBand';
+import JsonLd from '@/components/JsonLd';
+import { localBusinessSchema, breadcrumbSchema } from '@/lib/seo';
+
+export function generateStaticParams() {
+  return NOTARY_SERVICES.map((s) => ({ slug: s.slug }));
+}
+
+export function generateMetadata({ params }) {
+  const svc = getService(params.slug);
+  if (!svc) return {};
+  return {
+    title: `${svc.title} in ${SITE.city}, ${SITE.state}`,
+    description: svc.desc.length > 155 ? `${svc.desc.slice(0, 152)}…` : svc.desc,
+    alternates: { canonical: `/services/${svc.slug}` },
+  };
+}
+
+export default function ServiceDetailPage({ params }) {
+  const svc = getService(params.slug);
+  if (!svc) notFound();
+
+  const others = NOTARY_SERVICES.filter((s) => s.slug !== svc.slug).slice(0, 6);
+  const crumbs = breadcrumbSchema([
+    { name: 'Home', url: SITE.baseUrl },
+    { name: 'Services', url: `${SITE.baseUrl}/services` },
+    { name: svc.title, url: `${SITE.baseUrl}/services/${svc.slug}` },
+  ]);
+
+  return (
+    <>
+      <JsonLd data={localBusinessSchema([SITE.city])} />
+      <JsonLd data={crumbs} />
+
+      <section className="page-head">
+        <div className="frame">
+          <p className="eyebrow">
+            <Link href="/services" className="crumb-link">Services</Link> · Mobile Notary
+          </p>
+          <h1>{svc.title} in {SITE.city}, {SITE.state}</h1>
+          <div className="head-cta">
+            <Link className="btn btn-gold" href="/book">Request a Notary</Link>
+            <Link className="btn btn-outline" href="/services">All Services</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec sec-sand">
+        <div className="frame">
+          <div className="content" style={{ maxWidth: 760, margin: '0 auto' }}>
+            <p>{svc.desc}</p>
+            <p>
+              {SITE.name} is a mobile notary — we come to you anywhere in the{' '}
+              {SITE.city} area, including {SITE.areas.slice(0, 5).join(', ')}, and
+              nearby. Evenings and weekends are available by appointment.
+            </p>
+            <div className="disclaimer-note" style={{ marginTop: 6 }}>
+              Please bring the completed (but unsigned) document and a valid,
+              unexpired government-issued photo ID for each signer. A notary public
+              is not an attorney and cannot give legal advice.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec sec-greige">
+        <div className="frame">
+          <div className="content" style={{ maxWidth: 820, margin: '0 auto' }}>
+            <h2>Other services</h2>
+            <p>
+              {others.map((s, i, arr) => (
+                <span key={s.slug}>
+                  <Link href={`/services/${s.slug}`} className="inline-call">{s.title}</Link>
+                  {i < arr.length - 1 ? ' · ' : ''}
+                </span>
+              ))}
+            </p>
+            <p style={{ marginTop: 10 }}>
+              <Link href="/services" className="inline-call">See all services →</Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand
+        heading={`Need a mobile notary in ${SITE.city}?`}
+        text="Fill out the form and we'll come to you — evenings and weekends included."
+      />
+    </>
+  );
+}

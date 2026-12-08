@@ -459,8 +459,18 @@ img { max-width: 100%; display: block; }
 @media (max-width: 860px) { .services-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .services-grid { grid-template-columns: 1fr; } }
 .svc-item {
+  display: flex; flex-direction: column;
   position: relative; background: var(--card); border: 1px solid var(--line);
-  border-radius: 8px; padding: 26px 24px; overflow: hidden;
+  border-radius: 8px; padding: 26px 24px; overflow: hidden; text-decoration: none;
+  transition: transform 0.08s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.svc-item:hover {
+  border-color: var(--gold); transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(46, 32, 16, 0.1);
 }
 .svc-item h3 { font-size: 18px; margin-bottom: 9px; color: var(--ink); }
 .svc-item p { font-size: 13.5px; color: var(--slate); line-height: 1.55; }
+.svc-more {
+  margin-top: 14px; color: var(--gold-dk); font-weight: 700;
+  font-size: 12.5px; letter-spacing: 0.01em;
+}
