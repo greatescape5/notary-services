@@ -14,6 +14,8 @@ const SERVICES = [
 // help them fill in a nearby area quickly.
 const TIME_WINDOWS = ['Morning', 'Midday', 'Evening'];
 
+const CONTACT_METHODS = ['Email', 'Phone call', 'Text message'];
+
 const LOCATIONS = [
   'Spokane, WA 99201',
   'Spokane, WA 99205',
@@ -112,21 +114,30 @@ export default function LeadForm() {
           </select>
         </div>
         <div className="field">
-          <label htmlFor="location">Location / ZIP</label>
-          <input
-            id="location"
-            name="location"
-            type="text"
-            list="location-options"
-            placeholder="Start typing your city or ZIP"
-            autoComplete="off"
-          />
-          <datalist id="location-options">
-            {LOCATIONS.map((loc) => (
-              <option key={loc} value={loc} />
+          <label htmlFor="preferred_contact">Preferred contact method</label>
+          <select id="preferred_contact" name="preferred_contact" defaultValue="Email">
+            {CONTACT_METHODS.map((c) => (
+              <option key={c} value={c}>{c}</option>
             ))}
-          </datalist>
+          </select>
         </div>
+      </div>
+
+      <div className="field">
+        <label htmlFor="location">Location / ZIP</label>
+        <input
+          id="location"
+          name="location"
+          type="text"
+          list="location-options"
+          placeholder="Start typing your city or ZIP"
+          autoComplete="off"
+        />
+        <datalist id="location-options">
+          {LOCATIONS.map((loc) => (
+            <option key={loc} value={loc} />
+          ))}
+        </datalist>
       </div>
 
       <div className="field-row">

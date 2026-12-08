@@ -29,11 +29,15 @@ create table if not exists public.notary_leads (
   name           text not null,
   email          text not null,
   phone          text,
-  service        text,
-  location       text,
-  preferred_time text,   -- e.g. "2026-10-02 · Morning"
-  message        text
+  service           text,
+  location          text,
+  preferred_time    text,   -- e.g. "2026-10-02 · Morning"
+  preferred_contact text,   -- Email / Phone call / Text message
+  message           text
 );
+
+-- If the table already existed from an earlier run, add the newer column:
+alter table public.notary_leads add column if not exists preferred_contact text;
 
 alter table public.notary_leads enable row level security;
 

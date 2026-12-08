@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { SITE } from '@/lib/site';
-import CallButton from '@/components/CallButton';
 import JsonLd from '@/components/JsonLd';
 import ServicesSection from '@/components/ServicesSection';
 import { localBusinessSchema } from '@/lib/seo';
@@ -118,7 +117,7 @@ export default function HomePage() {
             </ul>
             <div style={{ marginTop: 20, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
               <Link className="btn btn-gold" href="/book">Book a Notary</Link>
-              <CallButton className="btn btn-outline" />
+              <Link className="btn btn-outline" href="/services">View Services</Link>
             </div>
           </div>
           <div className="quote">

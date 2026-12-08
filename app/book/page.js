@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import { SITE, telHref } from '@/lib/site';
+import { SITE } from '@/lib/site';
 import LeadForm from '@/components/LeadForm';
 import Scheduler from '@/components/Scheduler';
 
 export const metadata = {
   title: `Book a Notary in ${SITE.city}`,
-  description: `Book a mobile notary in ${SITE.city}, ${SITE.state}. Request a time online or call — we come to you across the ${SITE.city} area.`,
+  description: `Book a mobile notary in ${SITE.city}, ${SITE.state}. Fill out the form and we come to you across the ${SITE.city} area.`,
   alternates: { canonical: '/book' },
 };
 
@@ -17,8 +17,8 @@ export default function BookPage() {
           <p className="eyebrow">Book / Get a quote</p>
           <h1>Book a notary in {SITE.city}</h1>
           <p className="lead" style={{ margin: '10px 0 0' }}>
-            Tell us what you need and where — we&rsquo;ll come to you. Prefer to talk?{' '}
-            <a className="inline-call" href={telHref}>Call {SITE.phone}</a>.
+            Tell us what you need and where — fill out the form and we&rsquo;ll
+            get back to you using your preferred contact method.
           </p>
         </div>
       </section>
@@ -41,9 +41,8 @@ export default function BookPage() {
             )}
 
             <div className="book-callcard">
-              <h3>Prefer to call?</h3>
+              <h3>We come to you</h3>
               <p>{SITE.hours}</p>
-              <a className="btn btn-dark" href={telHref}>Call {SITE.phone}</a>
               <p className="areas">
                 <b>Serving:</b> {SITE.areas.join(' · ')}
               </p>

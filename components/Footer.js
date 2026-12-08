@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SITE, telHref } from '@/lib/site';
+import { SITE } from '@/lib/site';
 import { SERVICE_AREAS } from '@/lib/serviceAreas';
 
 export default function Footer() {
@@ -15,8 +15,6 @@ export default function Footer() {
               {SITE.hours}
             </p>
             <p style={{ marginTop: 8 }}>
-              <a href={telHref}>{SITE.phone}</a>
-              {' · '}
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             </p>
             <p style={{ marginTop: 8, fontSize: 12, color: 'rgba(255,255,255,0.55)' }}>

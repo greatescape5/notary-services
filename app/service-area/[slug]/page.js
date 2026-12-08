@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { SITE, telHref } from '@/lib/site';
+import { SITE } from '@/lib/site';
 import { SERVICE_AREAS, getLocalServiceArea } from '@/lib/serviceAreas';
 import Check from '@/components/Check';
 import CtaBand from '@/components/CtaBand';
@@ -49,7 +49,7 @@ export default function ServiceAreaTownPage({ params }) {
           <p className="lead" style={{ margin: '10px 0 0' }}>{area.metaDesc}</p>
           <div className="head-cta">
             <Link className="btn btn-gold" href="/book">Book a Notary</Link>
-            <a className="btn btn-outline" href={telHref}>Call {SITE.phone}</a>
+            <Link className="btn btn-outline" href="/services">View Services</Link>
           </div>
         </div>
       </section>

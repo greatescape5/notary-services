@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { SITE } from '@/lib/site';
 import Seal from './Seal';
-import CallButton from './CallButton';
 
 export default function Nav() {
   return (
@@ -19,8 +18,7 @@ export default function Nav() {
           <Link href="/services">Services</Link>
           <Link href="/service-area">Service Areas</Link>
           <Link href="/about">About</Link>
-          <Link href="/book">Book</Link>
-          <CallButton />
+          <Link className="callpill" href="/book">Book a Notary</Link>
         </nav>
       </div>
     </header>

@@ -37,6 +37,7 @@ async function sendEmails(lead) {
     service: esc(lead.service || '—'),
     location: esc(lead.location || '—'),
     when: esc(lead.preferred_time || '—'),
+    contact: esc(lead.preferred_contact || '—'),
     message: esc(lead.message || '—'),
   };
 
@@ -57,6 +58,7 @@ async function sendEmails(lead) {
         <p><b>Service:</b> ${s.service}</p>
         <p><b>Location:</b> ${s.location}</p>
         <p><b>Preferred time:</b> ${s.when}</p>
+        <p><b>Preferred contact:</b> ${s.contact}</p>
         <p><b>Details:</b><br>${s.message}</p>`,
     });
     if (error) console.error('[lead] Resend notify FAILED:', JSON.stringify(error));
@@ -73,7 +75,7 @@ async function sendEmails(lead) {
       subject: `We got your notary request — ${SITE.name}`,
       html: `<p>Hi ${s.name},</p>
         <p>Thanks for reaching out to ${SITE.name}. We received your request and
-        will confirm your appointment shortly. If it's urgent, call us at ${esc(SITE.phone)}.</p>
+        will get back to you shortly using your preferred contact method.</p>
         <p>— ${SITE.name}, ${SITE.city} ${SITE.state}</p>`,
     });
     if (error) console.error('[lead] Resend confirmation FAILED:', JSON.stringify(error));
@@ -100,6 +102,7 @@ export async function POST(request) {
     service: (body.service || '').trim() || null,
     location: (body.location || '').trim() || null,
     preferred_time: (body.preferred_time || '').trim() || null,
+    preferred_contact: (body.preferred_contact || '').trim() || null,
     message: (body.message || '').trim() || null,
   };
 

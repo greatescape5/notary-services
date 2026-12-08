@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SITE, telHref } from '@/lib/site';
+import { SITE } from '@/lib/site';
 import Check from '@/components/Check';
 import CtaBand from '@/components/CtaBand';
 import Faq from '@/components/Faq';
@@ -60,7 +60,7 @@ export default function MobileNotaryPage() {
           </p>
           <div className="head-cta">
             <Link className="btn btn-gold" href="/book">Book a Notary</Link>
-            <a className="btn btn-outline" href={telHref}>Call {SITE.phone}</a>
+            <Link className="btn btn-outline" href="/services">View Services</Link>
           </div>
         </div>
       </section>
@@ -121,7 +121,7 @@ export default function MobileNotaryPage() {
             <p>
               We travel throughout the region, including{' '}
               {SITE.areas.join(', ')}. Not sure if you&rsquo;re in range?{' '}
-              <a className="inline-call" href={telHref}>Give us a call</a> — we&rsquo;ll let you know.
+              <Link className="inline-call" href="/book">Get in touch</Link> — we&rsquo;ll let you know.
             </p>
 
             <h2 style={{ marginTop: 30 }}>Frequently asked questions</h2>
