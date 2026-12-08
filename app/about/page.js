@@ -4,7 +4,7 @@ import CtaBand from '@/components/CtaBand';
 
 export const metadata = {
   title: 'About',
-  description: `Meet your ${SITE.city}-area mobile notary. Commissioned in Washington State, bonded & insured, and focused on friendly, on-time, professional service.`,
+  description: `Meet ${SITE.notaryName}, your ${SITE.city}-area mobile notary. Commissioned in Washington State, bonded & insured, with a background in legal document drafting. Evenings, weekends & Sundays.`,
   alternates: { canonical: '/about' },
 };
 
@@ -26,18 +26,25 @@ export default function AboutPage() {
         <div className="frame split">
           <div className="content">
             <h2>Your notary</h2>
-            {/* TODO: replace the bracketed placeholders with the real bio. */}
             <p>
-              Hi, I&rsquo;m <strong>[NOTARY NAME]</strong>, the notary behind{' '}
-              {SITE.name}. [Add a short, personal note here — how you got started,
-              why you became a notary, and what you enjoy about helping people in
-              the {SITE.city} community.]
+              Hi, I&rsquo;m <strong>{SITE.notaryName}</strong>, the notary behind{' '}
+              {SITE.name}. I started offering mobile notary services as a way to be
+              more active and supportive within my community. I understand how
+              challenging it can be to navigate important and often complex
+              documents. With a background in legal document drafting, I bring a
+              keen eye for detail and a commitment to providing accurate, efficient,
+              and professional notarization services.
             </p>
             <p>
-              I started this mobile service because getting a document notarized
-              shouldn&rsquo;t mean taking time off work or driving across town. I
-              bring the notarization to you — on your schedule, at a place that
-              works for you.
+              I prioritize being available during evenings and weekends, including
+              Sundays, to accommodate busy schedules and urgent situations. Because
+              life doesn&rsquo;t always happen during business hours, you can count
+              on having a reliable notary just a phone call away.
+            </p>
+            <p>
+              Thank you for trusting {SITE.name} with your notarial needs. I look
+              forward to serving you and helping make the notarization process as
+              convenient and stress-free as possible.
             </p>
           </div>
           <div className="content">
@@ -51,8 +58,7 @@ export default function AboutPage() {
                 <li><Check />E&amp;O insured</li> */}
               </ul>
               <p style={{ fontSize: 13, color: '#8a8073', marginTop: 12, marginBottom: 0 }}>
-                Commission #: <span className="ph">[COMMISSION #]</span> · Expires:{' '}
-                <span className="ph">[DATE]</span>
+                WA Notary Commission #{SITE.commission} · Expires {SITE.commissionExpires}
               </p>
             </div>
           </div>

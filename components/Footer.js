@@ -19,6 +19,11 @@ export default function Footer() {
               {' · '}
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             </p>
+            <p style={{ marginTop: 8, fontSize: 12, color: 'rgba(255,255,255,0.55)' }}>
+              WA Notary Commission #{SITE.commission}
+              <br />
+              Expires {SITE.commissionExpires}
+            </p>
           </div>
 
           <div>
