@@ -24,8 +24,12 @@ When you're ready to turn on the database and start capturing leads:
    ```
 
 That's it — once those are set and you redeploy, the "Request a notary" form
-saves to the `leads` table and emails you. You can view submissions in
-**Supabase → Table Editor → leads**.
+saves to the `notary_leads` table and emails you. You can view submissions in
+**Supabase → Table Editor → notary_leads**.
+
+> **Shared project:** this site reuses a Supabase project that also holds another
+> app's data, so every table here is prefixed with `notary_` (`notary_leads`,
+> `notary_service_areas`, etc.) to avoid any collision with the other database.
 
 > The `anon` key is safe to expose publicly: Row Level Security lets visitors
 > submit the form but never read stored data.

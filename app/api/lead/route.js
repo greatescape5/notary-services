@@ -111,7 +111,7 @@ export async function POST(request) {
   }
 
   // Save first. The email step must never block or undo the save.
-  const { error } = await supabase.from('leads').insert(lead);
+  const { error } = await supabase.from('notary_leads').insert(lead);
   if (error) {
     console.error('[lead] Supabase insert FAILED:', error.message);
     return Response.json({ ok: false, error: 'Could not save your request.' }, { status: 500 });
