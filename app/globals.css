@@ -442,11 +442,5 @@ img { max-width: 100%; display: block; }
   position: relative; background: var(--card); border: 1px solid var(--line);
   border-radius: 8px; padding: 26px 24px; overflow: hidden;
 }
-.svc-num {
-  position: absolute; top: 12px; right: 20px;
-  font-family: var(--font-head), sans-serif; font-weight: 800;
-  font-size: 52px; line-height: 1; color: rgba(192, 137, 75, 0.2);
-  pointer-events: none; user-select: none;
-}
-.svc-item h3 { font-size: 18px; margin-bottom: 9px; padding-right: 52px; color: var(--ink); }
+.svc-item h3 { font-size: 18px; margin-bottom: 9px; color: var(--ink); }
 .svc-item p { font-size: 13.5px; color: var(--slate); line-height: 1.55; }

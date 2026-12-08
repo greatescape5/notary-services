@@ -6,9 +6,8 @@ export default function ServicesGrid({ items }) {
   const list = items && items.length ? items : NOTARY_SERVICES;
   return (
     <div className="services-grid">
-      {list.map((s, i) => (
+      {list.map((s) => (
         <div className="svc-item" key={s.title}>
-          <span className="svc-num">{String(i + 1).padStart(2, '0')}</span>
           <h3>{s.title}</h3>
           <p>{s.desc}</p>
         </div>

@@ -73,6 +73,9 @@ export default function HomePage() {
         <b>Evenings &amp; weekends by appointment</b>
       </div>
 
+      {/* SERVICES */}
+      <ServicesSection />
+
       {/* HOW IT WORKS */}
       <section className="sec sec-sand">
         <div className="frame center">
@@ -100,9 +103,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* SERVICES */}
-      <ServicesSection />
 
       {/* WHY US */}
       <section className="sec sec-white">
