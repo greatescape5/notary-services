@@ -51,8 +51,8 @@ export default function AboutPage() {
           <div className="content">
             <div className="about-photo">
               <Image
-                src="/headshot.jpg"
-                alt={`${SITE.notaryName}, mobile notary in ${SITE.city}, ${SITE.state}`}
+                src="/about-malea.jpg"
+                alt={`${SITE.notaryName}, mobile notary in the ${SITE.city} area, with her family and dogs`}
                 fill
                 sizes="(max-width: 780px) 100vw, 420px"
               />
