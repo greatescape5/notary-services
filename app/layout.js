@@ -1,4 +1,4 @@
-import { Hanken_Grotesk, Inter } from 'next/font/google';
+import { Hanken_Grotesk, Inter, Cinzel } from 'next/font/google';
 import { SITE } from '@/lib/site';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -16,6 +16,14 @@ const sans = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
+  display: 'swap',
+});
+
+// Used only for the "designed by" credit line in the footer.
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['400', '600'],
+  variable: '--font-cinzel',
   display: 'swap',
 });
 
@@ -41,7 +49,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${head.variable} ${sans.variable}`}>
+    <html lang="en" className={`${head.variable} ${sans.variable} ${cinzel.variable}`}>
       <body>
         <Nav />
         <main>{children}</main>

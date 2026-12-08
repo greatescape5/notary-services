@@ -51,8 +51,23 @@ export default function Footer() {
 
         <p className="disc">
           A notary public is not an attorney and cannot give legal advice or
-          accept fees for legal advice. © {SITE.name}. Final wording to be confirmed.
+          accept fees for legal advice.
         </p>
+
+        <div className="foot-bottom">
+          <p>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+          <p>
+            Website designed and managed by{' '}
+            <a
+              className="credit-link"
+              href="https://greatescapewebservices.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Great Escape Web &amp; Business Services
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
