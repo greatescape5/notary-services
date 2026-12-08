@@ -3,41 +3,8 @@ import Link from 'next/link';
 import { SITE } from '@/lib/site';
 import CallButton from '@/components/CallButton';
 import JsonLd from '@/components/JsonLd';
+import ServicesSection from '@/components/ServicesSection';
 import { localBusinessSchema } from '@/lib/seo';
-
-// Homepage service rows (reference-format list). Edit freely.
-const SERVICES = [
-  {
-    title: 'Individual & Personal',
-    blurb:
-      'Real estate transactions, estate planning, powers of attorney, affidavits, and certifications — notarized wherever you are.',
-    icon: (
-      <svg width="40" height="40" fill="none" stroke="#5c4326" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6 30l18-18 4 4-18 18-6 2 2-6z" /><path d="M22 8l4 4" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Business Documents',
-    blurb:
-      'Contracts, resolutions, agreements, and export paperwork handled professionally for your company.',
-    icon: (
-      <svg width="40" height="40" fill="none" stroke="#5c4326" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M5 33V13l10-6 10 6v20" /><path d="M12 33V22h6v11" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Apostille & Certifications',
-    blurb:
-      'Documents bound for international use — we notarize and help facilitate the apostille through the WA Secretary of State.',
-    icon: (
-      <svg width="40" height="40" fill="none" stroke="#5c4326" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="18" cy="15" r="9" /><path d="M13 23l-3 11 8-5 8 5-3-11" />
-      </svg>
-    ),
-  },
-];
 
 const CHECK = (
   <svg className="ck" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
@@ -135,42 +102,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* OUR SERVICES — reference format */}
-      <section className="sec sec-greige">
-        <div className="frame">
-          <div className="svc">
-            <div className="svc-left">
-              <div>
-                <p className="eyebrow">What we do</p>
-                <h2>Comprehensive notary services</h2>
-                <p className="intro">
-                  From real estate closings to power-of-attorney documents — we come to you.
-                </p>
-              </div>
-              <div className="lower">
-                <p>
-                  We handle affidavits, acknowledgments, jurats, certified copies,
-                  and oath administration with careful attention to detail and
-                  Washington State compliance.
-                </p>
-                <Link className="btn btn-dark" href="/mobile-notary">Explore Our Services</Link>
-              </div>
-            </div>
-
-            <div className="svc-right">
-              {SERVICES.map((s) => (
-                <div className="srow" key={s.title}>
-                  <div className="thumb"><span className="ph-icon">{s.icon}</span></div>
-                  <div>
-                    <h3>{s.title}</h3>
-                    <p>{s.blurb}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* SERVICES */}
+      <ServicesSection />
 
       {/* WHY US */}
       <section className="sec sec-white">
