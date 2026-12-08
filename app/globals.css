@@ -474,3 +474,51 @@ img { max-width: 100%; display: block; }
   margin-top: 14px; color: var(--gold-dk); font-weight: 700;
   font-size: 12.5px; letter-spacing: 0.01em;
 }
+
+/* ===========================================================================
+   ADMIN — hidden "." login link + lead dashboard
+   =========================================================================== */
+.admin-dot {
+  display: inline-block; margin-top: 14px; color: rgba(255, 255, 255, 0.28);
+  text-decoration: none; font-size: 16px; line-height: 1; padding: 4px 8px;
+}
+.admin-dot:hover { color: rgba(255, 255, 255, 0.6); }
+
+.admin-login { max-width: 420px; margin: 0 auto; }
+.admin-login h1 { font-size: 28px; font-weight: 800; }
+.admin-muted { color: var(--slate); font-size: 14px; }
+
+.admin-bar {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 22px;
+}
+.admin-bar h1 { font-size: 30px; font-weight: 800; }
+
+.lead-list { display: flex; flex-direction: column; gap: 14px; }
+.lead-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 10px; padding: 18px 20px;
+}
+.lead-top {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+  border-bottom: 1px solid var(--line); padding-bottom: 10px;
+}
+.lead-name { font-family: var(--font-head), serif; font-size: 19px; font-weight: 700; color: var(--ink); }
+.lead-date { font-size: 12.5px; color: var(--muted, #8a8073); }
+.lead-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px;
+}
+@media (max-width: 560px) { .lead-grid { grid-template-columns: 1fr; } }
+.lead-grid > div { font-size: 14px; color: var(--ink); }
+.lead-grid span {
+  display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.05em; color: #8a8073; margin-bottom: 2px;
+}
+.lead-grid a { color: var(--gold-dk); text-decoration: none; }
+.lead-grid a:hover { text-decoration: underline; }
+.lead-msg {
+  margin-top: 12px; padding: 12px 14px; background: var(--sand);
+  border-left: 3px solid var(--gold); border-radius: 6px;
+  font-size: 14px; color: var(--ink); white-space: pre-wrap;
+}

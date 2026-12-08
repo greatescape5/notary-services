@@ -1,17 +1,9 @@
 import { supabase } from '@/lib/supabaseClient';
 import { Resend } from 'resend';
 import { SITE } from '@/lib/site';
+import { ownerEmailHtml, clientEmailHtml } from '@/lib/emailTemplates';
 
 export const runtime = 'nodejs';
-
-// Escape user input before putting it in HTML emails.
-function esc(s) {
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
 
 // Best-effort email: never throws, logs failures so they show in Vercel logs.
 // Returns true if at least one message was accepted.
@@ -30,17 +22,6 @@ async function sendEmails(lead) {
   }
 
   const resend = new Resend(apiKey);
-  const s = {
-    name: esc(lead.name),
-    email: esc(lead.email),
-    phone: esc(lead.phone || '—'),
-    service: esc(lead.service || '—'),
-    location: esc(lead.location || '—'),
-    when: esc(lead.preferred_time || '—'),
-    contact: esc(lead.preferred_contact || '—'),
-    message: esc(lead.message || '—'),
-  };
-
   let notifyOk = false;
   let confirmOk = false;
 
@@ -51,15 +32,7 @@ async function sendEmails(lead) {
       to,
       reply_to: lead.email,
       subject: `New notary request: ${lead.name} (${lead.service || 'general'})`,
-      html: `<h2>New notary lead</h2>
-        <p><b>Name:</b> ${s.name}</p>
-        <p><b>Phone:</b> ${s.phone}</p>
-        <p><b>Email:</b> ${s.email}</p>
-        <p><b>Service:</b> ${s.service}</p>
-        <p><b>Location:</b> ${s.location}</p>
-        <p><b>Preferred time:</b> ${s.when}</p>
-        <p><b>Preferred contact:</b> ${s.contact}</p>
-        <p><b>Details:</b><br>${s.message}</p>`,
+      html: ownerEmailHtml(lead),
     });
     if (error) console.error('[lead] Resend notify FAILED:', JSON.stringify(error));
     else { notifyOk = true; console.log('[lead] notify OK', data?.id); }
@@ -73,10 +46,7 @@ async function sendEmails(lead) {
       from,
       to: lead.email,
       subject: `We got your notary request — ${SITE.name}`,
-      html: `<p>Hi ${s.name},</p>
-        <p>Thanks for reaching out to ${SITE.name}. We received your request and
-        will get back to you shortly using your preferred contact method.</p>
-        <p>— ${SITE.name}, ${SITE.city} ${SITE.state}</p>`,
+      html: clientEmailHtml(lead),
     });
     if (error) console.error('[lead] Resend confirmation FAILED:', JSON.stringify(error));
     else { confirmOk = true; console.log('[lead] confirm OK', data?.id); }

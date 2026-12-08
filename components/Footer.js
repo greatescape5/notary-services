@@ -65,6 +65,7 @@ export default function Footer() {
               Great Escape Web &amp; Business Services
             </a>
           </p>
+          <Link href="/admin" className="admin-dot" aria-label="Staff login">.</Link>
         </div>
       </div>
     </footer>
