@@ -31,11 +31,11 @@ NEXT_PUBLIC_SUPABASE_URL=https://dummy.supabase.co NEXT_PUBLIC_SUPABASE_ANON_KEY
 
 | Var | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key (public, protected by RLS) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL (`https://xxxx.supabase.co`) |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase **publishable** key (`sb_publishable_…`, new key system — not the legacy anon JWT). Public/safe, protected by RLS |
 | `RESEND_API_KEY` | Resend API key (`re_...`) |
-| `LEAD_TO_EMAIL` | Where new-lead alerts are sent |
-| `LEAD_FROM_EMAIL` | From address on a Resend-verified domain |
+| `LEAD_TO_EMAIL` | Where new-lead alerts are sent (`malea@spokanenotaryservices.com`) |
+| `LEAD_FROM_EMAIL` | From address on the Resend-verified domain (`ML Notary <malea@spokanenotaryservices.com>`) |
 
 ## Deploy
 

@@ -7,20 +7,20 @@ When you're ready to turn on the database and start capturing leads:
 2. In your project, open **SQL Editor → New query**, paste all of
    [`schema.sql`](schema.sql), and click **Run**. This creates the tables and
    security rules.
-3. Go to **Project Settings → API** and copy:
-   - **Project URL**
-   - **anon public** key
+3. Copy your keys (NEW key system, not the legacy anon JWT):
+   - **Project URL** — Settings → Data API → Project URL
+   - **Publishable key** — Settings → API Keys → Publishable key (`sb_publishable_…`)
 4. Add them as environment variables (locally in `.env.local`, and in
    **Vercel → Settings → Environment Variables**), then redeploy:
    ```
-   NEXT_PUBLIC_SUPABASE_URL=your-project-url
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxx
    ```
-5. To also send email alerts on each lead, add your Resend variables too:
+5. To send email alerts on each lead, add your Resend variables too:
    ```
    RESEND_API_KEY=re_xxx
-   LEAD_TO_EMAIL=you@yourdomain.com
-   LEAD_FROM_EMAIL=ML Notary <hello@yourdomain.com>
+   LEAD_TO_EMAIL=malea@spokanenotaryservices.com
+   LEAD_FROM_EMAIL=ML Notary <malea@spokanenotaryservices.com>
    ```
 
 That's it — once those are set and you redeploy, the "Request a notary" form
@@ -31,5 +31,6 @@ saves to the `notary_leads` table and emails you. You can view submissions in
 > app's data, so every table here is prefixed with `notary_` (`notary_leads`,
 > `notary_service_areas`, etc.) to avoid any collision with the other database.
 
-> The `anon` key is safe to expose publicly: Row Level Security lets visitors
-> submit the form but never read stored data.
+> The **publishable** key is safe to expose publicly: Row Level Security lets
+> visitors submit the form but never read stored data. Never expose the Supabase
+> **secret** key (`sb_secret_…`) — this app doesn't need it.
