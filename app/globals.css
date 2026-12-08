@@ -1,8 +1,8 @@
 /* ===========================================================================
    ML Notary Services — design system
    Warm, welcoming, professional. Espresso + honey gold on sand neutrals.
-   Fonts: Hanken Grotesk (headings, --font-head) + Inter (body, --font-sans)
-   are injected by next/font in app/layout.js.
+   Fonts: Times New Roman (headings, --font-head, system serif) + Inter
+   (body, --font-sans, next/font). See the font mapping in :root below.
    =========================================================================== */
 
 :root {
@@ -18,6 +18,13 @@
   --line: rgba(46, 42, 36, 0.16);
   --dot: rgba(46, 42, 36, 0.32);
   --radius: 5px;         /* button + card corner radius */
+
+  /* --- Font mapping ---------------------------------------------------------
+     Headings/display:  Times New Roman (system serif, no download)
+     Body text:         Inter  (--font-sans, injected by next/font)
+     Footer credit:     Cinzel (--font-cinzel, injected by next/font)        */
+  --font-serif: 'Times New Roman', Times, Georgia, serif;
+  --font-head: var(--font-serif);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,10 +40,10 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-head), system-ui, sans-serif;
+  font-family: var(--font-head), Georgia, 'Times New Roman', serif;
   color: var(--ink);
-  letter-spacing: -0.01em;
-  line-height: 1.12;
+  letter-spacing: 0;
+  line-height: 1.14;
 }
 
 a { color: inherit; }

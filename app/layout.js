@@ -1,16 +1,9 @@
-import { Hanken_Grotesk, Inter, Cinzel } from 'next/font/google';
+import { Inter, Cinzel } from 'next/font/google';
 import { SITE } from '@/lib/site';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Analytics from '@/components/Analytics';
 import './globals.css';
-
-const head = Hanken_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-head',
-  display: 'swap',
-});
 
 const sans = Inter({
   subsets: ['latin'],
@@ -49,7 +42,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${head.variable} ${sans.variable} ${cinzel.variable}`}>
+    <html lang="en" className={`${sans.variable} ${cinzel.variable}`}>
       <body>
         <Nav />
         <main>{children}</main>
