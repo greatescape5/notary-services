@@ -55,14 +55,14 @@ export default function HomePage() {
 
           <div className="portrait">
             <div className="pcard">
-              {/* Replace with a headshot: drop a file at public/headshot.jpg and
-                  swap the silhouette below for <Image src="/headshot.jpg" .../> */}
-              <svg className="silhouette" viewBox="0 0 100 120">
-                <circle cx="50" cy="42" r="22" fill="#9c8f78" />
-                <path d="M12 120 C12 88 30 74 50 74 C70 74 88 88 88 120 Z" fill="#9c8f78" />
-              </svg>
+              <Image
+                src="/headshot.jpg"
+                alt={`${SITE.notaryName}, mobile notary in ${SITE.city}, ${SITE.state}`}
+                width={400}
+                height={500}
+                priority
+              />
             </div>
-            <span className="pcaption">Your headshot goes here</span>
           </div>
         </div>
       </section>
