@@ -105,28 +105,21 @@ export default function HomePage() {
 
       {/* WHY US */}
       <section className="sec sec-white">
-        <div className="frame why">
-          <div>
-            <p className="eyebrow">Why choose us</p>
-            <h2 style={{ fontSize: 29 }}>A notary you can trust, when you need one</h2>
-            <ul className="checks">
-              <li>{CHECK}Commissioned notary public in Washington State</li>
-              <li>{CHECK}Bonded &amp; insured for your protection</li>
-              <li>{CHECK}We come to you — evenings &amp; weekends available</li>
-              <li>{CHECK}Transparent, agreed-upfront pricing — no surprises</li>
-            </ul>
-            <div style={{ marginTop: 20, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <Link className="btn btn-gold" href="/book">Book a Notary</Link>
-              <Link className="btn btn-outline" href="/services">View Services</Link>
-            </div>
+        <div className="frame">
+          <p className="eyebrow">Why choose us</p>
+          <h2 style={{ fontSize: 29 }}>A notary you can trust, when you need one</h2>
+          <ul className="checks">
+            <li>{CHECK}Commissioned notary public in Washington State</li>
+            <li>{CHECK}Bonded &amp; insured for your protection</li>
+            <li>{CHECK}We come to you — evenings &amp; weekends available</li>
+            <li>{CHECK}Transparent, agreed-upfront pricing — no surprises</li>
+          </ul>
+          <div style={{ marginTop: 20, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <Link className="btn btn-gold" href="/book">Book a Notary</Link>
+            <Link className="btn btn-outline" href="/services">View Services</Link>
           </div>
-          <div className="quote">
-            <p>
-              &ldquo;She met us at the hospital within the hour. Calm,
-              professional, and exactly what our family needed.&rdquo;
-            </p>
-            <span>Placeholder testimonial · we&rsquo;ll use your real reviews</span>
-          </div>
+          {/* Testimonial hidden until we have a real review.
+              To restore: wrap this section in `.why` and add a `.quote` block here. */}
         </div>
       </section>
     </>
