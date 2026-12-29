@@ -4,6 +4,7 @@ import { SITE } from '@/lib/site';
 import { NOTARY_SERVICES, getService } from '@/lib/notaryServices';
 import Check from '@/components/Check';
 import CtaBand from '@/components/CtaBand';
+import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
 import { localBusinessSchema, breadcrumbSchema } from '@/lib/seo';
 
@@ -100,6 +101,17 @@ export default function ServiceDetailPage({ params }) {
           </div>
         </div>
       </section>
+
+      {svc.faq && svc.faq.length > 0 && (
+        <section className="sec sec-white">
+          <div className="frame">
+            <div className="content" style={{ maxWidth: 760, margin: '0 auto' }}>
+              <h2>Frequently asked questions</h2>
+              <Faq items={svc.faq} />
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="sec sec-sand">
         <div className="frame">
