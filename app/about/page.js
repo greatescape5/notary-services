@@ -94,7 +94,7 @@ export default function AboutPage() {
 
       <CtaBand
         heading="Let's get your document notarized"
-        text={`Serving ${SITE.city} and nearby. Book online or call — we'll come to you.`}
+        text={`Serving ${SITE.city} and nearby. Book online and we'll come to you.`}
       />
     </>
   );

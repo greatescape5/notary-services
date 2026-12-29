@@ -28,7 +28,11 @@ export default function ServiceDetailPage({ params }) {
   const svc = getService(params.slug);
   if (!svc) notFound();
 
-  const others = NOTARY_SERVICES.filter((s) => s.slug !== svc.slug).slice(0, 6);
+  // Prefer related (same-cluster) services for internal linking; fall back to all.
+  const related = svc.relatedSlugs.length
+    ? svc.relatedSlugs.map(getService).filter(Boolean)
+    : NOTARY_SERVICES.filter((s) => s.slug !== svc.slug);
+  const others = related.slice(0, 6);
   const crumbs = breadcrumbSchema([
     { name: 'Home', url: SITE.baseUrl },
     { name: 'Services', url: `${SITE.baseUrl}/services` },

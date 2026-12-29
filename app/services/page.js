@@ -31,7 +31,7 @@ export default function ServicesPage() {
 
       <CtaBand
         heading="Need one of these notarized?"
-        text="Book online in under a minute, or call and we'll come to you."
+        text="Book online in under a minute and we'll come to you."
       />
     </>
   );

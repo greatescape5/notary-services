@@ -86,8 +86,8 @@ export default function HomePage() {
           <div className="steps">
             <div className="step">
               <div className="num">1</div>
-              <h3>Book or call</h3>
-              <p>Tell us what you need notarized and where. Book online or call for same-day availability.</p>
+              <h3>Book online</h3>
+              <p>Tell us what you need notarized and where. Fill out the form for same-day availability.</p>
             </div>
             <div className="step">
               <div className="num">2</div>

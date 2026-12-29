@@ -35,11 +35,15 @@ const FAQ = [
   },
   {
     q: 'What does a mobile notary cost?',
-    a: 'The per-signature notarial fee is set by Washington State; a separate travel fee is agreed up front based on your location. No surprises — we confirm pricing before we head out.',
+    a: 'The per-signature notarial fee is set by Washington State; a separate travel fee is agreed up front based on your location. Banks often notarize for free, but you have to go to them — we bring the notary to you. No surprises; we confirm pricing before we head out.',
   },
   {
     q: 'What do I need to have ready?',
     a: 'The unsigned document(s), a valid government-issued photo ID for every signer, and any witnesses if your document requires them.',
+  },
+  {
+    q: 'Can you provide witnesses?',
+    a: "The notary and a witness are different roles, so generally we can't serve as your witness. We'll tell you how many witnesses your document needs — please arrange them, and we'll notarize once everyone is present with valid photo ID.",
   },
   {
     q: 'Can you give me legal advice about my document?',

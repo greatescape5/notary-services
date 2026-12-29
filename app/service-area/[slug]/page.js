@@ -100,7 +100,7 @@ export default function ServiceAreaTownPage({ params }) {
 
       <CtaBand
         heading={`Need a notary in ${area.name}?`}
-        text={`Serving ${area.name} and the ${SITE.city} area. Book online or call — we come to you.`}
+        text={`Serving ${area.name} and the ${SITE.city} area. Book online and we come to you.`}
       />
     </>
   );

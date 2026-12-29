@@ -40,16 +40,16 @@ export default function ServiceAreaIndex() {
           </div>
           <p className="disclaimer-note" style={{ marginTop: 26 }}>
             Don&rsquo;t see your neighborhood? We travel throughout the {SITE.city}{' '}
-            area — <Link href="/book" className="inline-call">book a notary</Link> or
-            call and we&rsquo;ll let you know. A small travel fee may apply based on
-            distance, always agreed up front.
+            area — <Link href="/book" className="inline-call">book a notary</Link> and
+            we&rsquo;ll let you know. A small travel fee may apply based on distance,
+            always agreed up front.
           </p>
         </div>
       </section>
 
       <CtaBand
         heading={`Serving ${SITE.city} & the surrounding area`}
-        text="Book online in under a minute, or call and we'll come to you — wherever you are."
+        text="Book online in under a minute and we'll come to you — wherever you are."
       />
     </>
   );

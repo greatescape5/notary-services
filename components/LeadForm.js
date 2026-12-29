@@ -69,11 +69,11 @@ export default function LeadForm() {
         form.reset();
       } else {
         setStatus('error');
-        setMessage(json.error || 'Something went wrong. Please try again or call us.');
+        setMessage(json.error || 'Something went wrong. Please try again in a moment.');
       }
     } catch {
       setStatus('error');
-      setMessage('Could not send right now. Please try again or call us.');
+      setMessage('Could not send right now. Please try again in a moment.');
     }
   }
 

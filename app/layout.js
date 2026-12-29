@@ -27,7 +27,7 @@ export const metadata = {
     template: `%s | ${SITE.name}`,
   },
   description:
-    `Mobile & traveling notary serving ${SITE.city} and the surrounding area. We come to you — homes, hospitals, offices. Book online or call.`,
+    `Mobile notary in ${SITE.city}, ${SITE.state} — we come to you at home, the office, a hospital, or a public spot. Powers of attorney, real estate, car titles, wills, and more. Book online.`,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
