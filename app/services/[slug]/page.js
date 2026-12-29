@@ -15,8 +15,10 @@ export function generateMetadata({ params }) {
   const svc = getService(params.slug);
   if (!svc) return {};
   return {
-    title: `${svc.title} in ${SITE.city}, ${SITE.state}`,
-    description: svc.desc.length > 155 ? `${svc.desc.slice(0, 152)}…` : svc.desc,
+    title: svc.metaTitle || `${svc.title} in ${SITE.city}, ${SITE.state}`,
+    description:
+      svc.metaDesc ||
+      (svc.desc.length > 155 ? `${svc.desc.slice(0, 152)}…` : svc.desc),
     alternates: { canonical: `/services/${svc.slug}` },
   };
 }
